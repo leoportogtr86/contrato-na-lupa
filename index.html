@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Monte um contrato de evento, valide um JSON e encontre o campo que não passou. Tudo no navegador.">
+  <meta name="referrer" content="no-referrer">
+  <title>Contrato na Lupa</title>
+  <link rel="icon" type="image/svg+xml" href="/lupa.svg">
+</head>
+<body>
+  <header class="shell top">
+    <a class="brand" href="./"><img src="/lupa.svg" width="42" height="42" alt="">Contrato na Lupa</a>
+    <a class="repo" href="https://github.com/leoportogtr86/contrato-na-lupa">Código no GitHub <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">JSON sob a lupa.</h1>
+      <p>Monte um contrato e descubra por que um evento passa ou falha.</p>
+    </section>
+    <div class="workbench">
+      <section class="panel" aria-labelledby="contract-title">
+        <h2 id="contract-title">1. Contrato</h2>
+        <p class="panel-help">Defina os campos que o evento deve ter.</p>
+        <div class="field-head field-grid" aria-hidden="true"><span>Campo</span><span>Tipo</span><span>Obrigatório</span><span></span></div>
+        <div id="fields"></div>
+        <button class="outline add" id="add" type="button"><span aria-hidden="true">+</span> Adicionar campo</button>
+        <label class="strict"><input id="strict" type="checkbox" checked> Não aceitar campos extras</label>
+        <div id="contract-errors" class="contract-errors" role="status" hidden></div>
+      </section>
+      <section class="panel" aria-labelledby="json-title">
+        <h2 id="json-title">2. Evento JSON</h2>
+        <div class="examples" aria-label="Preencher com um exemplo">
+          <button class="outline" id="valid-example" type="button">Exemplo válido</button>
+          <button class="tinted" id="invalid-example" type="button">Com erro</button>
+        </div>
+        <div class="editor">
+          <pre class="gutter" id="gutter" aria-hidden="true"></pre>
+          <div class="editor-content">
+            <pre class="highlight" id="highlight" aria-hidden="true"></pre>
+            <textarea id="json" aria-label="Evento JSON" aria-describedby="json-help" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" maxlength="60000"></textarea>
+          </div>
+        </div>
+        <p class="visually-hidden" id="json-help">Cole um evento como objeto JSON. Depois clique em Validar JSON. Se houver erro, clique no caminho para ir ao trecho.</p>
+        <button class="primary" id="validate" type="button">Validar JSON</button>
+        <div class="result" id="result" data-state="idle">
+          <strong id="result-title" role="status">Pronto para validar</strong>
+          <ul id="issues"></ul>
+        </div>
+      </section>
+    </div>
+    <footer class="footer">
+      <button id="export" type="button"><span aria-hidden="true">&lt;/&gt;</span> Exportar JSON Schema</button>
+      <p><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Seus dados ficam no navegador.</p>
+      <span id="export-status" role="status"></span>
+    </footer>
+  </main>
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>
